@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Lookup — SortWise</title>
+  <meta name="description" content="Search any everyday item to find out which bin it belongs in and how to dispose of it properly.">
+  <meta name="theme-color" content="#1F3D2B">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lookup.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="lookup">
+  <div id="site-header"></div>
+
+  <main class="lookup-main">
+    <div class="container lookup-container">
+      <p class="eyebrow">Waste Lookup</p>
+      <h1>Which bin does it go in?</h1>
+      <p class="lead">Search an item to see where it belongs, why, and how to get rid of it properly.</p>
+
+      <form class="lookup-search" role="search" id="lookup-form">
+        <label for="lookup-q" class="sr-only">Search an item</label>
+        <span class="search-icon" aria-hidden="true">🔎</span>
+        <input id="lookup-q" name="q" type="search" placeholder="Try battery, pizza box, thermocol…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="clear-btn" id="clear-btn" aria-label="Clear search" hidden>✕</button>
+      </form>
+
+      <div class="chip-row" id="cat-chips" role="group" aria-label="Filter by bin">
+        <!-- filled by lookup.js -->
+      </div>
+
+      <p class="result-meta" id="result-meta" aria-live="polite"></p>
+      <p class="game-error" id="load-error" hidden></p>
+
+      <div id="tricky" class="tricky" hidden>
+        <h2 class="tricky-title">Commonly confused items</h2>
+        <div class="chip-row" id="tricky-chips"></div>
+      </div>
+
+      <div class="results" id="results"></div>
+
+      <div class="no-match" id="no-match" hidden>
+        <h2>We don't have that item yet</h2>
+        <p>Ask yourself these questions, in order:</p>
+        <ol class="rules">
+          <li><strong>Does it have a battery, plug or chemicals?</strong> Take it to a special waste or e-waste drop-off.</li>
+          <li><strong>Is it food or plant matter?</strong> Organic.</li>
+          <li><strong>Is it clean, dry paper or cardboard?</strong> Paper &amp; Card.</li>
+          <li><strong>Is it a rigid bottle, tub, tin or can, rinsed out?</strong> Plastic &amp; Metal.</li>
+          <li><strong>Is it a glass bottle or jar?</strong> Glass.</li>
+          <li><strong>Still unsure, dirty, or made of mixed materials?</strong> General waste. When in doubt, leave it out, because one wrong item can spoil a whole batch of recycling.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/lookup.js"></script>
+</body>
+</html>

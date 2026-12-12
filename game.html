@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sort Game — SortWise</title>
+  <meta name="description" content="Sort everyday waste items into the right bin and learn why each one belongs there.">
+  <meta name="theme-color" content="#1F3D2B">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="game">
+  <div id="site-header"></div>
+
+  <main class="game-main">
+    <div class="container game-container">
+
+      <!-- Start screen -->
+      <section id="screen-start" class="game-screen" aria-labelledby="start-title">
+        <p class="eyebrow">Sort Game</p>
+        <h1 id="start-title">Where does it belong?</h1>
+        <p class="lead">Pick a bin for each item. You'll see whether you were right and why.</p>
+
+        <div class="mode-grid">
+          <button type="button" class="mode-card" data-mode="check">
+            <span class="mode-icon" aria-hidden="true">🎯</span>
+            <span class="mode-name">Quick Check</span>
+            <span class="mode-desc">6 items, one from each bin, no hints. Measures how well you sort <em>right now</em>.</span>
+            <span class="mode-badge" id="check-badge">Start here</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="round">
+            <span class="mode-icon" aria-hidden="true">♻️</span>
+            <span class="mode-name">Sorting Round</span>
+            <span class="mode-desc">10 items with an explanation and disposal tip after every answer.</span>
+          </button>
+        </div>
+
+        <p class="game-note">Categories are general defaults. Your local system may combine or split some bins.</p>
+        <p class="game-error" id="load-error" hidden></p>
+      </section>
+
+      <!-- Play screen -->
+      <section id="screen-play" class="game-screen" hidden aria-label="Sorting game">
+        <div class="play-top">
+          <span class="play-label" id="play-label">Round</span>
+          <span class="play-count" id="play-count">1 / 10</span>
+          <span class="play-score" id="play-score" aria-label="Points">0 pts</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="item-stage">
+          <div class="item-card" id="item-card" draggable="true">
+            <span class="item-emoji" id="item-emoji" aria-hidden="true">🍌</span>
+            <h2 class="item-name" id="item-name">Banana peel</h2>
+            <p class="item-prompt">Where does this belong?</p>
+          </div>
+          <div class="streak" id="streak" hidden></div>
+        </div>
+
+        <div class="bin-grid" id="bin-grid" role="group" aria-label="Choose a bin">
+          <!-- filled by game.js -->
+        </div>
+        <p class="keys-hint">Tip: press keys 1–6 to choose a bin, or drag the item on desktop.</p>
+
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <div class="feedback-head">
+            <span class="feedback-icon" id="fb-icon" aria-hidden="true"></span>
+            <div>
+              <strong class="feedback-title" id="fb-title"></strong>
+              <span class="feedback-answer" id="fb-answer"></span>
+            </div>
+          </div>
+          <p class="feedback-why" id="fb-why"></p>
+          <p class="feedback-tip"><span aria-hidden="true">💡</span> <span id="fb-tip"></span></p>
+          <p class="feedback-varies" id="fb-varies" hidden>Rules for this item vary by area, so check what yours accepts.</p>
+          <button type="button" class="btn btn-primary" id="next-btn">Next item →</button>
+        </div>
+      </section>
+
+      <!-- Results screen -->
+      <section id="screen-results" class="game-screen" hidden aria-labelledby="results-title">
+        <p class="eyebrow" id="results-eyebrow">Round complete</p>
+        <h1 id="results-title">Nice sorting!</h1>
+
+        <div class="result-stats">
+          <div class="result-stat"><strong id="res-correct">0/10</strong><span>Correct</span></div>
+          <div class="result-stat"><strong id="res-accuracy">0%</strong><span>Accuracy</span></div>
+          <div class="result-stat" id="res-points-box"><strong id="res-points">0</strong><span>Points</span></div>
+        </div>
+
+        <p class="result-compare" id="res-compare" hidden></p>
+
+        <div class="review" id="review">
+          <h2 class="review-title" id="review-title">Review your answers</h2>
+          <ul class="review-list" id="review-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="again-btn">Play again</button>
+          <a href="learn.html" class="btn btn-ghost btn-lg">Learn the basics</a>
+          <button type="button" class="btn btn-ghost btn-lg" id="menu-btn">Change mode</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
