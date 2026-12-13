@@ -93,3 +93,6 @@
   background: #fbe6de; color: #8a3418; border-radius: var(--radius-sm);
   padding: .75rem 1rem; font-weight: 700; font-size: .92rem;
 }
+
+/* Desktop: use more of the wide screen (phones unchanged) */
+@media (min-width: 1000px) { .learn-container { max-width: 960px; } }

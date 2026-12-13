@@ -104,3 +104,6 @@
 /* Contrast: darken category colours behind white text */
 .rc-bin { background: color-mix(in srgb, var(--cat-color) 58%, #000); }
 .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); border-color: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); }
+
+/* Desktop: use more of the wide screen (phones unchanged) */
+@media (min-width: 1000px) { .lookup-container { max-width: 960px; } }

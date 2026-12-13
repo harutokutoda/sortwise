@@ -78,3 +78,6 @@
 
 .les-list a.l-name { color: var(--forest); text-decoration: none; }
 .les-list a.l-name:hover { text-decoration: underline; }
+
+/* Desktop: use more of the wide screen (phones unchanged) */
+@media (min-width: 1000px) { .dash-container { max-width: 960px; } }
