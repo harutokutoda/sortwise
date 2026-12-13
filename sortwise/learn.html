@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Center — SortWise</title>
+  <meta name="description" content="Short lessons on sorting waste correctly, avoiding contamination and handling special waste.">
+  <meta name="theme-color" content="#1F3D2B">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/learn.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="learn">
+  <div id="site-header"></div>
+
+  <main class="learn-main">
+    <div class="container learn-container">
+
+      <!-- Lesson list -->
+      <section id="view-list" aria-labelledby="learn-title">
+        <p class="eyebrow">Learn Center</p>
+        <h1 id="learn-title">Short lessons, real habits</h1>
+        <p class="lead">Five lessons of about two minutes each. Finish with a mini-quiz, then retake the Quick Check to see how much you've improved.</p>
+        <p class="learn-progress" id="learn-progress"></p>
+        <ol class="lesson-list" id="lesson-list"></ol>
+        <p class="game-error" id="load-error" hidden></p>
+      </section>
+
+      <!-- Single lesson -->
+      <section id="view-lesson" hidden>
+        <a href="#" class="back-link" id="back-link">← All lessons</a>
+        <div id="lesson-body"></div>
+
+        <div class="quiz" id="quiz">
+          <h2 class="quiz-title">Mini-quiz</h2>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quiz-fill"></div></div>
+          <div id="quiz-stage"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/learn.js"></script>
+</body>
+</html>

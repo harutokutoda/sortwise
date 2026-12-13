@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SortWise — Learn it. Sort it. Make a difference.</title>
+  <meta name="description" content="SortWise is a free game and guide that teaches you how to sort waste correctly — then helps you do it in real life.">
+  <meta name="theme-color" content="#1F3D2B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SortWise: Learn it. Sort it. Make a difference.">
+  <meta property="og:description" content="A free game and guide that teaches you how to sort waste correctly, then helps you do it in real life.">
+  <meta property="og:url" content="https://harutokutoda.github.io/sortwise/">
+  <meta property="og:image" content="https://harutokutoda.github.io/sortwise/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://harutokutoda.github.io/sortwise/assets/images/og-image.png">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Waste sorting, made playable</p>
+          <h1>Learn it. Sort it.<br><span class="accent">Make a difference.</span></h1>
+          <p class="lead">
+            Most recycling goes wrong at the bin. SortWise teaches you where everyday items
+            really belong through quick sorting rounds, short lessons and an item lookup
+            you can use any time.
+          </p>
+          <div class="hero-actions">
+            <a href="game.html" class="btn btn-primary btn-lg">
+              <span aria-hidden="true">▶</span> Start Sorting
+            </a>
+            <a href="learn.html" class="btn btn-ghost btn-lg">Learn the basics</a>
+          </div>
+          <ul class="hero-points" aria-label="Highlights">
+            <li>Free, no sign-up</li>
+            <li>Works on any phone</li>
+            <li>Progress stays on your device</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 260" class="bins-svg">
+            <ellipse cx="160" cy="236" rx="150" ry="14" fill="#1F3D2B" opacity=".08"/>
+            <!-- floating items -->
+            <g class="float f1"><circle cx="60" cy="40" r="16" fill="#F2C94C"/><path d="M52 40c6-10 14-10 18-2" stroke="#8a6d1a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            <g class="float f2"><rect x="146" y="18" width="22" height="34" rx="6" fill="#9FD3E8"/><rect x="151" y="10" width="12" height="9" rx="2" fill="#4A86C5"/></g>
+            <g class="float f3"><rect x="236" y="30" width="34" height="26" rx="3" fill="#fff" stroke="#c9c2ad" stroke-width="2"/><path d="M242 39h22M242 46h16" stroke="#c9c2ad" stroke-width="2" stroke-linecap="round"/></g>
+            <!-- bins -->
+            <g transform="translate(3 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#6BA368"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#4f8a4d"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">🍃</text>
+            </g>
+            <g transform="translate(55 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#4A86C5"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#386da6"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">📄</text>
+            </g>
+            <g transform="translate(107 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#E0A526"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#bf8a17"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">♻️</text>
+            </g>
+            <g transform="translate(159 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#3FA7A0"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#2f847e"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">🫙</text>
+            </g>
+            <g transform="translate(211 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#D9623B"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#b84d2a"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">⚠️</text>
+            </g>
+            <g transform="translate(263 104)">
+              <rect x="0" y="12" width="46" height="112" rx="10" fill="#7A7A72"/>
+              <rect x="-3" y="0" width="52" height="16" rx="7" fill="#5d5d56"/>
+              <text x="23" y="76" text-anchor="middle" font-size="20">🗑️</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category strip -->
+    <section class="section section-tight" aria-labelledby="cat-title">
+      <div class="container">
+        <h2 id="cat-title" class="section-title">Six bins, one habit</h2>
+        <p class="section-sub">These are the common categories used in SortWise. Your local system may combine or split them, so always check what your area accepts.</p>
+        <div class="cat-grid" id="category-grid">
+          <!-- filled by app.js from SortWise.CATEGORIES -->
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-alt" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="section-title">How SortWise works</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Check your baseline</h3>
+            <p>A quick 6-item check shows how well you sort today. <a href="game.html?mode=check">Take the Quick Check →</a></p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Learn and play</h3>
+            <p>Short lessons and sorting rounds explain <em>why</em> each item goes where it does.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>See your improvement</h3>
+            <p>Retake the check and compare. Then use Lookup whenever you're unsure at home.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Feature cards -->
+    <section class="section" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="section-title">Everything in one place</h2>
+        <div class="feature-grid">
+          <article class="feature-card card-game">
+            <div class="feature-icon" aria-hidden="true">🎮</div>
+            <h3>Sort Game</h3>
+            <p>Sort items into bins, or drag trash off a street, a beach or a kitchen floor. Every answer comes with a reason.</p>
+            <a href="game.html" class="card-link">Play a round →</a>
+            <a href="street.html" class="card-link card-link-2">Or clean up a street →</a>
+          </article>
+
+          <article class="feature-card card-learn">
+            <div class="feature-icon" aria-hidden="true">📚</div>
+            <h3>Learn Center</h3>
+            <p>Bite-sized lessons on categories, contamination and the mistakes almost everyone makes.</p>
+            <a href="learn.html" class="card-link">Start learning →</a>
+          </article>
+
+          <article class="feature-card card-lookup">
+            <div class="feature-icon" aria-hidden="true">🔎</div>
+            <h3>Waste Lookup</h3>
+            <p>Not sure about a battery, a pizza box or a chip packet? Search it.</p>
+            <form class="quick-lookup" action="lookup.html" method="get" role="search">
+              <label for="q" class="sr-only">Search an item</label>
+              <input id="q" name="q" type="search" placeholder="e.g. battery, pizza box" autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            </form>
+          </article>
+
+          <article class="feature-card card-progress">
+            <div class="feature-icon" aria-hidden="true">📈</div>
+            <h3>Your Progress</h3>
+            <div id="progress-teaser" class="progress-teaser">
+              <p>Play your first round to start tracking accuracy and achievements.</p>
+            </div>
+            <a href="dashboard.html" class="card-link">Open dashboard →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to test your sorting instincts?</h2>
+          <p>Ten items. About two minutes. You'll probably get one wrong that surprises you.</p>
+        </div>
+        <a href="game.html" class="btn btn-cream btn-lg">Start Sorting</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

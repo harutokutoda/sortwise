@@ -1,0 +1,106 @@
+/* ==========================================================
+   SortWise — Waste Lookup (mobile-first)
+   ========================================================== */
+
+.lookup-main { padding: 1.5rem 0 3rem; min-height: calc(100vh - var(--header-h) - 120px); }
+.lookup-container { max-width: 760px; }
+.lookup-container h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); }
+
+/* ---------- Search box ---------- */
+.lookup-search {
+  position: sticky; top: calc(var(--header-h) + 8px); z-index: 10;
+  display: flex; align-items: center;
+  background: var(--paper);
+  border: 2px solid var(--line); border-radius: 999px;
+  box-shadow: var(--shadow);
+  padding: 0 .4rem 0 1rem;
+  margin: 1.25rem 0 .9rem;
+}
+.lookup-search:focus-within { border-color: var(--green); }
+.search-icon { font-size: 1.1rem; }
+.lookup-search input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: 1.05rem; font-weight: 700;
+  border: 0; background: transparent; color: var(--forest);
+  padding: .9rem .7rem;
+}
+.lookup-search input:focus { outline: none; }
+.lookup-search input::-webkit-search-cancel-button { display: none; }
+.clear-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: var(--cream-2); color: var(--forest);
+  font: inherit; font-weight: 800; cursor: pointer;
+}
+
+/* ---------- Chips ---------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font: inherit; font-size: .88rem; font-weight: 800;
+  color: var(--forest); background: var(--paper);
+  border: 2px solid var(--line); border-radius: 999px;
+  padding: .4rem .8rem; min-height: 38px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:hover { border-color: var(--chip-color, var(--green)); }
+.chip[aria-pressed="true"] {
+  background: var(--chip-color, var(--green)); border-color: var(--chip-color, var(--green)); color: #fff;
+}
+
+.result-meta { font-size: .9rem; color: var(--muted); font-weight: 700; margin: 1rem 0 .6rem; min-height: 1.4em; }
+
+/* ---------- Commonly confused ---------- */
+.tricky { margin-bottom: 1.5rem; }
+.tricky-title { font-family: var(--font-body); font-weight: 800; font-size: 1rem; margin-bottom: .6rem; }
+
+/* ---------- Result cards ---------- */
+.results { display: grid; gap: .75rem; }
+.result-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--cat-color);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+.rc-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+.rc-emoji {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.8rem; background: var(--cream);
+}
+.rc-name { font-family: var(--font-head); font-size: 1.25rem; margin: 0; }
+.rc-bin {
+  display: inline-flex; align-items: center; gap: .3rem;
+  margin-top: .2rem;
+  font-size: .82rem; font-weight: 800;
+  color: #fff; background: var(--cat-color);
+  padding: .15rem .6rem; border-radius: 999px;
+}
+.rc-why { margin-bottom: .55rem; }
+.rc-tip { background: var(--cream); border-radius: var(--radius-sm); padding: .55rem .8rem; font-size: .94rem; margin: 0; }
+.rc-varies { font-size: .85rem; color: var(--muted); font-style: italic; margin: .55rem 0 0; }
+.rc-match { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+
+/* ---------- No match ---------- */
+.no-match {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.25rem; margin-top: .5rem;
+}
+.no-match h2 { font-size: 1.35rem; }
+.rules { padding-left: 1.2rem; margin: 0; display: grid; gap: .55rem; }
+.rules li { padding-left: .2rem; }
+
+@media (min-width: 860px) {
+  .lookup-main { padding-top: 2.5rem; }
+  .results { grid-template-columns: 1fr 1fr; }
+}
+
+.game-error {
+  background: #fbe6de; color: #8a3418; border-radius: var(--radius-sm);
+  padding: .75rem 1rem; font-weight: 700; font-size: .92rem;
+}
+
+/* Contrast: darken category colours behind white text */
+.rc-bin { background: color-mix(in srgb, var(--cat-color) 58%, #000); }
+.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); border-color: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); }

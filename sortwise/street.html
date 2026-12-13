@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Up — SortWise</title>
+  <meta name="description" content="Drag the trash off the street and into the right bins. A visual sorting game from SortWise.">
+  <meta name="theme-color" content="#1F3D2B">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/street.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="street">
+  <div id="site-header"></div>
+
+  <main class="street-main">
+    <div class="container street-wrap">
+      <div class="street" id="street">
+
+        <!-- Scene (camera stays fixed) -->
+        <svg class="scene" id="scene" viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+        <div class="haze" id="haze"></div>
+
+        <!-- HUD -->
+        <div class="hud" id="hud" hidden>
+          <div class="hud-clean">
+            <span aria-hidden="true">🧹</span>
+            <div class="hud-meter" role="progressbar" aria-label="Street cleanliness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meter-fill"></span></div>
+          </div>
+          <span class="hud-pill" id="hud-time">⏱ 0:00</span>
+          <span class="hud-pill" id="hud-score">⭐ 0</span>
+          <span class="hud-pill" id="hud-left">🗑 10</span>
+        </div>
+
+        <div class="items" id="items"></div>
+        <div class="bins" id="bins"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- Start -->
+        <div class="overlay" id="ov-start">
+          <div class="ov-card">
+            <h1>Clean Up! 🧹</h1>
+            <p class="ov-lead">Pick a place, then drag the trash into the right bins.</p>
+            <div class="loc-grid" id="loc-grid" role="group" aria-label="Choose a location"></div>
+            <label class="timed-toggle"><input type="checkbox" id="timed"> <span>⏱ Timed challenge (<span id="limit-label">90</span> s)</span></label>
+            <p class="ov-small" id="mode-note">No time limit. A stopwatch shows how long you take.</p>
+            <button type="button" class="btn btn-primary btn-lg" id="start-btn" disabled>Start cleaning</button>
+            <p class="game-error" id="load-error" hidden></p>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="overlay" id="ov-end" hidden>
+          <div class="ov-card">
+            <div class="ov-emoji" aria-hidden="true">✨</div>
+            <h2 id="end-title">Street cleaned!</h2>
+            <div class="end-stats">
+              <div><strong id="end-acc">0%</strong><span>First-try</span></div>
+              <div><strong id="end-pts">0</strong><span>Points</span></div>
+              <div><strong id="end-time">0:00</strong><span>Time</span></div>
+            </div>
+            <p class="end-note" id="end-note" hidden></p>
+            <div id="end-miss"></div>
+            <div class="end-actions">
+              <button type="button" class="btn btn-primary" id="again-btn">Play again</button>
+              <button type="button" class="btn btn-ghost" id="change-btn">Change location</button>
+              <a href="game.html" class="btn btn-ghost">Other game modes</a>
+              <a href="dashboard.html" class="btn btn-ghost">My progress</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/street.js"></script>
+</body>
+</html>
