@@ -279,3 +279,8 @@ p { margin: 0 0 1rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+.card-link-2 { margin-top: .35rem; }
+.feature-card .card-link:first-of-type { margin-top: auto; }
+
+:root { --danger-text: #A8431F; }

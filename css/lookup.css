@@ -100,3 +100,7 @@
   background: #fbe6de; color: #8a3418; border-radius: var(--radius-sm);
   padding: .75rem 1rem; font-weight: 700; font-size: .92rem;
 }
+
+/* Contrast: darken category colours behind white text */
+.rc-bin { background: color-mix(in srgb, var(--cat-color) 58%, #000); }
+.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); border-color: color-mix(in srgb, var(--chip-color, var(--green)) 58%, #000); }

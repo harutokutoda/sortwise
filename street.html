@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clean the Street — SortWise</title>
+  <title>Clean Up — SortWise</title>
   <meta name="description" content="Drag the trash off the street and into the right bins. A visual sorting game from SortWise.">
   <meta name="theme-color" content="#1F3D2B">
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -22,42 +23,7 @@
       <div class="street" id="street">
 
         <!-- Scene (camera stays fixed) -->
-        <svg class="scene" viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#bfe0ef"/><stop offset="1" stop-color="#f7f3e8"/>
-            </linearGradient>
-            <pattern id="win" width="14" height="16" patternUnits="userSpaceOnUse">
-              <rect x="3" y="4" width="7" height="8" rx="1" fill="#fff" opacity=".65"/>
-            </pattern>
-          </defs>
-          <rect width="360" height="210" fill="url(#sky)"/>
-          <circle cx="300" cy="46" r="22" fill="#F2C94C" opacity=".9"/>
-          <ellipse cx="70" cy="44" rx="30" ry="9" fill="#fff" opacity=".8"/>
-          <ellipse cx="92" cy="38" rx="20" ry="8" fill="#fff" opacity=".8"/>
-          <ellipse cx="200" cy="70" rx="26" ry="8" fill="#fff" opacity=".7"/>
-          <!-- buildings -->
-          <rect x="0" y="105" width="70" height="105" fill="#c9d8c5"/><rect x="0" y="105" width="70" height="105" fill="url(#win)"/>
-          <rect x="62" y="72" width="82" height="138" fill="#e3cfa8"/><rect x="62" y="72" width="82" height="138" fill="url(#win)"/>
-          <rect x="146" y="98" width="72" height="112" fill="#b9cfe0"/><rect x="146" y="98" width="72" height="112" fill="url(#win)"/>
-          <rect x="212" y="62" width="70" height="148" fill="#d9c2b0"/><rect x="212" y="62" width="70" height="148" fill="url(#win)"/>
-          <rect x="276" y="92" width="84" height="118" fill="#cfdcc0"/><rect x="276" y="92" width="84" height="118" fill="url(#win)"/>
-          <!-- tree & lamp -->
-          <rect x="20" y="150" width="8" height="64" fill="#7a5a3a"/>
-          <circle cx="24" cy="140" r="26" fill="#6BA368"/><circle cx="40" cy="152" r="18" fill="#5c9559"/>
-          <rect x="333" y="120" width="5" height="92" fill="#3d4a42"/>
-          <rect x="322" y="116" width="26" height="7" rx="3" fill="#3d4a42"/>
-          <!-- pavement -->
-          <rect y="208" width="360" height="236" fill="#e8e1cd"/>
-          <g stroke="#d8cfb6" stroke-width="2">
-            <path d="M0 248H360M0 288H360M0 328H360M0 368H360M0 408H360"/>
-            <path d="M60 208V248M150 248V288M250 288V328M90 328V368M200 368V408M300 408V444" />
-          </g>
-          <rect y="438" width="360" height="9" fill="#cbbf9f"/>
-          <!-- bin station -->
-          <rect y="446" width="360" height="114" fill="#2F5240"/>
-          <rect y="446" width="360" height="4" fill="#3f6b52"/>
-        </svg>
+        <svg class="scene" id="scene" viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
         <div class="haze" id="haze"></div>
 
@@ -67,8 +33,9 @@
             <span aria-hidden="true">🧹</span>
             <div class="hud-meter" role="progressbar" aria-label="Street cleanliness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meter-fill"></span></div>
           </div>
+          <span class="hud-pill" id="hud-time">⏱ 0:00</span>
           <span class="hud-pill" id="hud-score">⭐ 0</span>
-          <span class="hud-pill" id="hud-left">10 left</span>
+          <span class="hud-pill" id="hud-left">🗑 10</span>
         </div>
 
         <div class="items" id="items"></div>
@@ -78,10 +45,11 @@
         <!-- Start -->
         <div class="overlay" id="ov-start">
           <div class="ov-card">
-            <div class="ov-emoji" aria-hidden="true">🧹</div>
-            <h1>Clean the Street</h1>
-            <p>Drag each piece of trash into the right bin. You can also tap an item, then tap a bin.</p>
-            <p class="ov-small">A wrong bin sends it back, so you'll learn where it belongs.</p>
+            <h1>Clean Up! 🧹</h1>
+            <p class="ov-lead">Pick a place, then drag the trash into the right bins.</p>
+            <div class="loc-grid" id="loc-grid" role="group" aria-label="Choose a location"></div>
+            <label class="timed-toggle"><input type="checkbox" id="timed"> <span>⏱ Timed challenge (<span id="limit-label">90</span> s)</span></label>
+            <p class="ov-small" id="mode-note">No time limit. A stopwatch shows how long you take.</p>
             <button type="button" class="btn btn-primary btn-lg" id="start-btn" disabled>Start cleaning</button>
             <p class="game-error" id="load-error" hidden></p>
           </div>
@@ -95,10 +63,13 @@
             <div class="end-stats">
               <div><strong id="end-acc">0%</strong><span>First-try</span></div>
               <div><strong id="end-pts">0</strong><span>Points</span></div>
+              <div><strong id="end-time">0:00</strong><span>Time</span></div>
             </div>
+            <p class="end-note" id="end-note" hidden></p>
             <div id="end-miss"></div>
             <div class="end-actions">
-              <button type="button" class="btn btn-primary" id="again-btn">Clean another street</button>
+              <button type="button" class="btn btn-primary" id="again-btn">Play again</button>
+              <button type="button" class="btn btn-ghost" id="change-btn">Change location</button>
               <a href="game.html" class="btn btn-ghost">Other game modes</a>
               <a href="dashboard.html" class="btn btn-ghost">My progress</a>
             </div>
@@ -111,6 +82,7 @@
   <div id="site-footer"></div>
 
   <script src="js/app.js"></script>
+  <script src="js/scenes.js"></script>
   <script src="js/street.js"></script>
 </body>
 </html>

@@ -84,6 +84,24 @@
     return shuffle(chosen);
   }
 
+  // ---------- Stopwatch (Sorting Round only; the Quick Check stays untimed) ----------
+  const clock = { start: 0, pausedAt: 0, pausedTotal: 0, iv: null };
+  const clockNow = () => performance.now();
+  const elapsedSec = () => ((clock.pausedAt || clockNow()) - clock.start - clock.pausedTotal) / 1000;
+  const fmtTime = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  function stopClock() { if (clock.iv) clearInterval(clock.iv); clock.iv = null; }
+  function startClock() {
+    stopClock();
+    clock.start = clockNow(); clock.pausedAt = 0; clock.pausedTotal = 0;
+    $("play-time").textContent = "⏱ 0:00";
+    clock.iv = setInterval(() => { $("play-time").textContent = "⏱ " + fmtTime(Math.floor(elapsedSec())); }, 500);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!clock.iv) return;
+    if (document.hidden) clock.pausedAt = clockNow();
+    else if (clock.pausedAt) { clock.pausedTotal += clockNow() - clock.pausedAt; clock.pausedAt = 0; }
+  });
+
   function startGame(mode) {
     state.mode = mode;
     state.queue = buildQueue(mode);
@@ -95,6 +113,9 @@
 
     $("play-label").textContent = mode === "check" ? "Quick Check" : "Sorting Round";
     $("play-score").hidden = mode === "check";
+    $("play-time").hidden = mode === "check";
+    stopClock();
+    if (mode === "round") startClock();
     document.body.classList.toggle("mode-check", mode === "check");
     show("play");
     renderItem();
@@ -218,6 +239,8 @@
   // ---------- Finishing & saving ----------
   function finish() {
     $("progress-fill").style.width = "100%";
+    const seconds = state.mode === "round" ? Math.round(elapsedSec()) : 0;
+    stopClock();
     const total = state.answers.length;
     const correct = state.answers.filter(a => a.correct).length;
     const accuracy = Math.round((correct / total) * 100);
@@ -238,7 +261,7 @@
         if (a.correct) { if (p.missed[a.item.id]) p.missed[a.item.id]--; if (p.missed[a.item.id] <= 0) delete p.missed[a.item.id]; }
         else p.missed[a.item.id] = (p.missed[a.item.id] || 0) + 1;
       });
-      p.rounds.push({ date, correct, total, points: state.score });
+      p.rounds.push({ date, correct, total, points: state.score, seconds });
       p.rounds = p.rounds.slice(-MAX_HISTORY);
     } else {
       const first = p.checks[0];
@@ -262,6 +285,8 @@
     $("res-accuracy").textContent = `${accuracy}%`;
     $("res-points").textContent = state.score;
     $("res-points-box").hidden = state.mode === "check";
+    $("res-time-box").hidden = state.mode === "check";
+    $("res-time").textContent = fmtTime(seconds);
 
     const cmp = $("res-compare");
     cmp.textContent = compareText;

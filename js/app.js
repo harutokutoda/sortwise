@@ -21,6 +21,7 @@
   const NAV = [
     { href: "index.html",     label: "Home",      page: "home" },
     { href: "game.html",      label: "Play",      page: "game" },
+    { href: "street.html",    label: "Clean Up",  page: "street" },
     { href: "learn.html",     label: "Learn",     page: "learn" },
     { href: "lookup.html",    label: "Lookup",    page: "lookup" },
     { href: "dashboard.html", label: "Progress",  page: "dashboard" }
@@ -101,6 +102,7 @@
       <footer class="site-footer">
         <div class="container footer-inner">
           <p><strong>SortWise</strong> · Learn it. Sort it. Make a difference. · © ${year}</p>
+          <p class="footer-note">General guidance. Always check your local rules.</p>
           <ul class="footer-links">
             <li><a href="learn.html">Learn</a></li>
             <li><a href="lookup.html">Lookup</a></li>

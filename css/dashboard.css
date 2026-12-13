@@ -49,8 +49,8 @@
 .cat-track { height: 14px; background: var(--cream-2); border-radius: 999px; overflow: hidden; }
 .cat-fill { height: 100%; border-radius: 999px; background: var(--cat-color); }
 .cat-pct { text-align: right; color: var(--muted); }
-.cat-row.weak .cat-pct { color: var(--c-special); }
-.cat-row.weak .cat-name { color: var(--c-special); }
+.cat-row.weak .cat-pct { color: var(--danger-text, #A8431F); }
+.cat-row.weak .cat-name { color: var(--danger-text, #A8431F); }
 .cat-row.none { opacity: .55; }
 
 /* ---------- Lists ---------- */
@@ -67,7 +67,7 @@
 .dash-note { color: var(--muted); margin: 0 0 .8rem; }
 
 .dash-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.btn.danger { color: var(--c-special); border-color: var(--c-special); }
+.btn.danger { color: var(--danger-text, #A8431F); border-color: var(--danger-text, #A8431F); }
 .btn.danger:hover { background: #fbe6de; }
 
 @media (min-width: 560px) {

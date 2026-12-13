@@ -71,13 +71,13 @@
       <p class="ba-note">Each check uses different random items, and every check is six items, so small changes can be luck. More checks give a clearer picture.</p>`;
   }
 
-  function renderStats(p) {
+  function renderStats(p, lessonTotal) {
     const done = Object.values(p.lessons).filter(l => l && l.done).length;
     const tiles = [
       [p.totalAnswered ? pct(p.totalCorrect, p.totalAnswered) + "%" : "–", "Round accuracy"],
       [p.points || 0, "Points"],
       [p.bestStreak || 0, "Best streak"],
-      [done + "/5", "Lessons done"]
+      [done + "/" + (lessonTotal || 5), "Lessons done"]
     ];
     $("dash-stats").innerHTML = tiles.map(([v, l]) =>
       `<div class="dash-stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
@@ -130,6 +130,19 @@
       : "";
   }
 
+  function renderLocations(p, locations) {
+    const stats = p.locations || {};
+    const played = locations.filter(l => stats[l.id] && stats[l.id].plays);
+    $("loc-card").hidden = !played.length;
+    if (!played.length) return;
+    $("loc-body").innerHTML = `<ul class="les-list">${played.map(l => {
+      const s = stats[l.id];
+      return `<li><span class="l-emoji" aria-hidden="true">${l.emoji}</span>
+        <span class="l-name">${esc(l.name)}</span>
+        <span class="l-state">${s.plays}× · ${s.bestScore} pts${s.bestSeconds ? " · " + Math.floor(s.bestSeconds / 60) + ":" + String(s.bestSeconds % 60).padStart(2, "0") : ""}</span></li>`;
+    }).join("")}</ul>`;
+  }
+
   // ---------- Actions ----------
   function exportData() {
     const p = getProgress();
@@ -153,24 +166,26 @@
   // ---------- Init ----------
   async function init() {
     const p = getProgress();
-    const hasData = p.totalAnswered || p.checks.length || Object.keys(p.lessons).length;
+    const hasData = p.totalAnswered || p.checks.length || Object.keys(p.lessons).length || Object.keys(p.locations || {}).length;
 
     $("dash-empty").hidden = !!hasData;
     $("dash-content").hidden = !hasData;
     if (!hasData) return;
 
-    let items = {}, lessons = [];
+    let items = {}, lessons = [], locations = [];
     try {
-      const [ir, lr] = await Promise.all([fetch("data/waste-items.json"), fetch("data/lessons.json")]);
+      const [ir, lr, cr] = await Promise.all([fetch("data/waste-items.json"), fetch("data/lessons.json"), fetch("data/locations.json")]);
       if (ir.ok) (await ir.json()).items.forEach(i => { items[i.id] = i; });
       if (lr.ok) lessons = (await lr.json()).lessons;
+      if (cr.ok) locations = (await cr.json()).locations;
     } catch (e) { /* sections degrade gracefully */ }
 
     renderBeforeAfter(p);
-    renderStats(p);
+    renderStats(p, lessons.length);
     renderCategories(p);
     renderMissed(p, items);
     renderLessons(p, lessons);
+    renderLocations(p, locations);
 
     $("export-btn").addEventListener("click", exportData);
     $("reset-btn").addEventListener("click", resetData);

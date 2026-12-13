@@ -10,7 +10,7 @@
   width: 100%;
   max-width: 560px;
   max-width: min(560px, calc((100vh - 140px) * 0.6428));
-  max-width: min(560px, calc((100dvh - 140px) * 0.6428));
+  max-width: max(320px, min(560px, calc((100dvh - 140px) * 0.6428)));
   margin: 0 auto;
   aspect-ratio: 9 / 14;
   border-radius: 24px;
@@ -160,3 +160,31 @@
   .bin-label { font-size: .72rem; }
   .bin-shape { height: 72px; max-width: 74px; font-size: 1.7rem; }
 }
+
+/* ---------- Locations & timer ---------- */
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: .8rem 0; }
+.loc-btn {
+  display: flex; align-items: center; gap: .45rem; text-align: left;
+  font: inherit; font-weight: 800; font-size: .85rem; color: var(--forest);
+  background: var(--cream); border: 2px solid var(--line); border-radius: 12px;
+  padding: .45rem .55rem; min-height: 44px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.loc-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-light); }
+.loc-btn .loc-emoji { font-size: 1.3rem; }
+.loc-btn .loc-best { display: block; font-size: .65rem; font-weight: 700; color: var(--muted); }
+.timed-toggle {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  font-weight: 800; font-size: .9rem; margin: .2rem 0 .3rem; cursor: pointer; min-height: 40px;
+}
+.timed-toggle input { width: 20px; height: 20px; accent-color: var(--green); }
+.ov-card .loc-tag { font-size: .82rem; color: var(--muted); margin: -.2rem 0 .4rem; }
+.hud-pill.low { background: #fbe6de; color: var(--danger-text, #A8431F); }
+.end-stats { grid-template-columns: repeat(3, 1fr); }
+.end-note { background: var(--green-light); color: var(--forest); border-radius: 10px; padding: .45rem .6rem; font-weight: 800; font-size: .85rem; margin: 0 0 .8rem; }
+.end-note[hidden] { display: none; }
+.hud { gap: .3rem; padding: .4rem .45rem; }
+.hud-pill { font-size: .76rem; padding: .15rem .45rem; }
+#ov-start .ov-card { padding: 1rem 1rem 1.1rem; }
+#ov-start h1 { font-size: 1.5rem; margin-bottom: .3rem; }
+.ov-lead { font-size: .92rem; margin: 0; }

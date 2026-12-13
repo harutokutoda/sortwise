@@ -7,6 +7,7 @@
   <meta name="description" content="Sort everyday waste items into the right bin and learn why each one belongs there.">
   <meta name="theme-color" content="#1F3D2B">
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -36,8 +37,14 @@
           <button type="button" class="mode-card" data-mode="round">
             <span class="mode-icon" aria-hidden="true">♻️</span>
             <span class="mode-name">Sorting Round</span>
-            <span class="mode-desc">10 items with an explanation and disposal tip after every answer.</span>
+            <span class="mode-desc">10 items with an explanation and disposal tip after every answer. Your time is tracked.</span>
           </button>
+          <a href="street.html" class="mode-card mode-wide">
+            <span class="mode-icon" aria-hidden="true">🧹</span>
+            <span class="mode-name">Clean Up!</span>
+            <span class="mode-desc">Drag trash into bins in 7 places, from the street to the beach. Optional timed challenge.</span>
+            <span class="mode-badge">New</span>
+          </a>
         </div>
 
         <p class="game-note">Categories are general defaults. Your local system may combine or split some bins.</p>
@@ -49,6 +56,7 @@
         <div class="play-top">
           <span class="play-label" id="play-label">Round</span>
           <span class="play-count" id="play-count">1 / 10</span>
+          <span class="play-time" id="play-time">⏱ 0:00</span>
           <span class="play-score" id="play-score" aria-label="Points">0 pts</span>
         </div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
@@ -91,6 +99,7 @@
           <div class="result-stat"><strong id="res-correct">0/10</strong><span>Correct</span></div>
           <div class="result-stat"><strong id="res-accuracy">0%</strong><span>Accuracy</span></div>
           <div class="result-stat" id="res-points-box"><strong id="res-points">0</strong><span>Points</span></div>
+          <div class="result-stat" id="res-time-box"><strong id="res-time">0:00</strong><span>Time</span></div>
         </div>
 
         <p class="result-compare" id="res-compare" hidden></p>

@@ -7,6 +7,7 @@
   <meta name="description" content="See your sorting accuracy, your before-and-after improvement, and the items you miss most.">
   <meta name="theme-color" content="#1F3D2B">
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -48,6 +49,12 @@
         <section class="dash-card" aria-labelledby="miss-title">
           <h2 id="miss-title">Items to practise</h2>
           <div id="miss-body"></div>
+        </section>
+
+        <section class="dash-card" aria-labelledby="loc-title" id="loc-card" hidden>
+          <h2 id="loc-title">Clean Up! locations</h2>
+          <p class="dash-sub">Your best score and fastest full clean for each place.</p>
+          <div id="loc-body"></div>
         </section>
 
         <section class="dash-card" aria-labelledby="les-title">
